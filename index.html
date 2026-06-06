@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trading App</title>
+
+<style>
+body {
+  font-family: Arial;
+  background: #0c0f1a;
+  color: white;
+  text-align: center;
+  margin: 0;
+}
+
+.container {
+  padding: 20px;
+}
+
+h1 {
+  color: gold;
+}
+
+input {
+  width: 80%;
+  padding: 12px;
+  margin: 10px;
+  border-radius: 5px;
+  border: none;
+}
+
+button {
+  padding: 12px 20px;
+  background: white;
+  border: none;
+  border-radius: 5px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.card {
+  background: #1a1f2e;
+  padding: 20px;
+  margin: 20px;
+  border-radius: 10px;
+}
+
+.link {
+  color: silver;
+  cursor: pointer;
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- WELCOME SCREEN -->
+<div id="welcome" class="container">
+  <h1>💰 Forex & Gold Trading</h1>
+  <p>Trade smart. Earn daily profits.</p>
+  <button onclick="showLogin()">Login</button>
+  <br><br>
+  <button onclick="showRegister()">Create Account</button>
+</div>
+
+<!-- LOGIN -->
+<div id="login" class="container" style="display:none;">
+  <div class="card">
+    <h2>Login</h2>
+    <input id="loginUser" placeholder="Username"><br>
+    <input id="loginPass" type="password" placeholder="Password"><br>
+    <button onclick="login()">Login</button>
+    <p class="link" onclick="showRegister()">No account? Register</p>
+  </div>
+</div>
+
+<!-- REGISTER -->
+<div id="register" class="container" style="display:none;">
+  <div class="card">
+    <h2>Create Account</h2>
+    <input id="regUser" placeholder="Username"><br>
+    <input id="regPass" type="password" placeholder="Password"><br>
+    <button onclick="register()">Create Account</button>
+    <p class="link" onclick="showLogin()">Already have account? Login</p>
+  </div>
+</div>
+
+<script>
+// Switch screens
+function showLogin(){
+  document.getElementById("welcome").style.display="none";
+  document.getElementById("login").style.display="block";
+  document.getElementById("register").style.display="none";
+}
+
+function showRegister(){
+  document.getElementById("welcome").style.display="none";
+  document.getElementById("login").style.display="none";
+  document.getElementById("register").style.display="block";
+}
+
+// Register user (saved in browser)
+function register(){
+  let user = document.getElementById("regUser").value;
+  let pass = document.getElementById("regPass").value;
+
+  if(user && pass){
+    localStorage.setItem(user, pass);
+    alert("Account created!");
+    showLogin();
+  } else {
+    alert("Fill all fields");
+  }
+}
+
+// Login system
+function login(){
+  let user = document.getElementById("loginUser").value;
+  let pass = document.getElementById("loginPass").value;
+
+  // Admin login
+  if(user === "admin" && pass === "1234"){
+    alert("Admin login successful");
+    window.location.href = "admin.html";
+    return;
+  }
+
+  // User login
+  let storedPass = localStorage.getItem(user);
+
+  if(storedPass === pass){
+    alert("Login successful");
+    window.location.href = "dashboard.html";
+  } else {
+    alert("Login failed");
+  }
+}
+</script>
+
+</body>
+</html> <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+<script>
+const firebaseConfig = {
+  apiKey: "PASTE_HERE",
+  authDomain: "PASTE_HERE",
+  projectId: "PASTE_HERE",
+  storageBucket: "PASTE_HERE",
+  messagingSenderId: "PASTE_HERE",
+  appId: "PASTE_HERE"
+};
+
+firebase.initializeApp(firebaseConfig);
+
+const auth = firebase.auth();
+const db = firebase.firestore();
+</script>

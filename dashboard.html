@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Fresh Broker</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial;
+      background: #0b0e11;
+      color: white;
+      display: flex;
+    }
+
+    /* SIDEBAR */
+    .sidebar {
+      width: 220px;
+      background: #0f141a;
+      height: 100vh;
+      padding: 20px;
+    }
+
+    .sidebar h2 {
+      color: #f0b90b;
+    }
+
+    .menu {
+      margin-top: 30px;
+    }
+
+    .menu div {
+      padding: 12px;
+      margin: 8px 0;
+      background: #1e2329;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    /* MAIN */
+    .main {
+      flex: 1;
+      padding: 20px;
+    }
+
+    /* TOP CARDS */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+    }
+
+    .card {
+      background: #1e2329;
+      padding: 20px;
+      border-radius: 10px;
+    }
+
+    .value {
+      font-size: 22px;
+      margin-top: 10px;
+      color: #f0b90b;
+    }
+
+    /* BUTTONS */
+    button {
+      padding: 10px;
+      margin: 5px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .deposit { background: #0ecb81; color: white; }
+    .withdraw { background: #f6465d; color: white; }
+  </style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <h2>Fresh Broker</h2>
+
+  <div class="menu">
+    <div>Dashboard</div>
+    <div onclick="deposit()">Deposit</div>
+    <div onclick="withdraw()">Withdraw</div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <h2>Dashboard</h2>
+
+  <div class="cards">
+    <div class="card">
+      💰 Balance
+      <div class="value" id="balance">0</div>
+    </div>
+
+    <div class="card">
+      📈 Profit
+      <div class="value" id="profit">0</div>
+    </div>
+
+    <div class="card">
+      💳 Investment
+      <div class="value" id="investment">0</div>
+    </div>
+  </div>
+
+  <br>
+
+  <button class="deposit" onclick="deposit()">Deposit +100</button>
+  <button class="withdraw" onclick="withdraw()">Withdraw -50</button>
+
+</div>
+
+<!-- FIREBASE -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+<script>
+const firebaseConfig = {
+  apiKey: "PASTE_HERE",
+  authDomain: "PASTE_HERE",
+  projectId: "PASTE_HERE",
+  storageBucket: "PASTE_HERE",
+  messagingSenderId: "PASTE_HERE",
+  appId: "PASTE_HERE"
+};
+
+firebase.initializeApp(firebaseConfig);
+
+const auth = firebase.auth();
+const db = firebase.firestore();
+
+let userRef;
+
+auth.onAuthStateChanged(user => {
+  if (user) {
+    userRef = db.collection("users").doc(user.uid);
+
+    userRef.get().then(doc => {
+      let data = doc.data() || {};
+
+      document.getElementById("balance").innerText = data.balance || 0;
+      document.getElementById("profit").innerText = data.profit || 0;
+      document.getElementById("investment").innerText = data.investment || 0;
+    });
+  }
+});
+
+function deposit() {
+  userRef.get().then(doc => {
+    let data = doc.data();
+
+    userRef.update({
+      balance: (data.balance || 0) + 100,
+      investment: (data.investment || 0) + 100
+    });
+
+    location.reload();
+  });
+}
+
+function withdraw() {
+  userRef.get().then(doc => {
+    let data = doc.data();
+    let newBalance = (data.balance || 0) - 50;
+
+    if (newBalance < 0) {
+      alert("Insufficient balance");
+      return;
+    }
+
+    userRef.update({
+      balance: newBalance
+    });
+
+    location.reload();
+  });
+}
+</script>
+</body>
+</html> <h3><h3>BTC/USDT Live Chart</h3>
+<div id="chart"></div><button onclick="buy()">BUY</button>
+<button onclick="sell()">SELL</button><button onclick="closeTrade()">CLOSE TRADE</button> <h3>BTC/USDT Live Price</h3>
+<div id="price">loading...</div><div id="vipStatus"></div>
